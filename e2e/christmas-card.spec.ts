@@ -9,6 +9,7 @@ const greetings = [
   { client: 'old-brush', line: 'To our friends at Old Brush' },
   { client: 'liberty-security', line: 'To our friends at Liberty Security' },
   { client: 'plasterpro-solution', line: 'To our friends at PlasterPro Solution' },
+  { client: 'pisnco', line: 'To our friends at PISnCO' },
   { client: undefined, line: 'To all our friends' },
   { client: 'not-a-client', line: 'To all our friends' }
 ];
