@@ -65,6 +65,7 @@ npm run start
 - `/plans`
 - `/plans/websites`
 - `/plans/marketing-branding`
+- `/christmas/2026` (client Christmas card, `noindex`; see `campaigns/christmas-2026/README.md`)
 - `/api/contact`
 - `/api/contact/upload`
 
@@ -81,7 +82,9 @@ src/components/organisms
 src/components/templates
 ```
 
-The app shell is defined in [`src/app/layout.tsx`](./src/app/layout.tsx) and renders:
+The app shell is defined in [`src/app/layout.tsx`](./src/app/layout.tsx). Standalone routes such as
+`/christmas/2026` skip the preloader, header, footer, and consent banner through `SiteChrome`. Every other
+route renders:
 
 1. `PagePreloader`
 2. `Header`

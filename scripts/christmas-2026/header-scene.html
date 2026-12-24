@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Email header scene for the Christmas 2026 GIF and poster. Rendered by render-images.mjs. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@700;800&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: linear-gradient(180deg, #0f0920 0%, #07040e 100%);
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+      }
+
+      .scene {
+        position: relative;
+        width: 640px;
+        height: 320px;
+        overflow: hidden;
+        transform-origin: center;
+        background:
+          radial-gradient(260px 220px at 178px 150px, rgba(64, 32, 112, 0.62), transparent 72%),
+          radial-gradient(520px 300px at 50% 0%, rgba(124, 58, 237, 0.16), transparent 70%),
+          linear-gradient(180deg, #0f0920 0%, #07040e 100%);
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 640px;
+        height: 320px;
+      }
+
+      .copy {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 328px;
+        right: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: #ffffff;
+      }
+
+      .logo {
+        width: 92px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      .title {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-weight: 500;
+        font-size: 47px;
+        line-height: 0.98;
+        letter-spacing: -0.005em;
+      }
+
+      .title em {
+        display: block;
+        color: #f0d49a;
+        font-size: 37px;
+        margin-top: 4px;
+      }
+
+      .rule {
+        width: 44px;
+        height: 1px;
+        margin: 20px 0 14px;
+        background: linear-gradient(90deg, #e9c98b, rgba(233, 201, 139, 0));
+      }
+
+      .motto {
+        font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+        font-weight: 800;
+        font-size: 8.6px;
+        letter-spacing: 0.3em;
+        color: rgba(233, 201, 139, 0.92);
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene" id="scene">
+      <canvas id="sky" width="1280" height="640"></canvas>
+      <div class="copy">
+        <img class="logo" src="../../public/brand/nodo-logo-transparent.png" alt="Nodo" />
+        <p class="title">Merry Christmas <em>&amp; a Blessed 2027</em></p>
+        <div class="rule"></div>
+        <p class="motto">Faith. Hope. Love. Connection.</p>
+      </div>
+    </div>
+  </body>
+</html>
