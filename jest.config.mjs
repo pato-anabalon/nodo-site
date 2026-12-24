@@ -11,6 +11,7 @@ const config = {
     'src/components/**/*.{ts,tsx}',
     'src/lib/**/*.{ts,tsx}',
     '!src/lib/content.ts',
+    '!src/lib/christmas-sky.ts',
     '!src/lib/contact-integrations.ts',
     '!src/lib/contact-server.ts',
     '!src/app/api/contact/route.ts',
