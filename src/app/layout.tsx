@@ -5,6 +5,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { JsonLdScript } from '@/components/atoms/JsonLdScript';
 import { AnalyticsConsentManager } from '@/components/molecules/AnalyticsConsentManager';
 import { RouteScrollReset } from '@/components/atoms/RouteScrollReset';
+import { SiteChrome } from '@/components/atoms/SiteChrome';
 import { Footer } from '@/components/organisms/Footer';
 import { Header } from '@/components/organisms/Header';
 import { PagePreloader } from '@/components/organisms/PagePreloader';
@@ -78,11 +79,15 @@ export default function RootLayout({
         />
         <JsonLdScript id="global-structured-data" data={createGlobalStructuredData()} />
         <RouteScrollReset />
-        <PagePreloader />
-        <Header />
+        <SiteChrome>
+          <PagePreloader />
+          <Header />
+        </SiteChrome>
         {children}
-        <Footer />
-        <AnalyticsConsentManager />
+        <SiteChrome>
+          <Footer />
+          <AnalyticsConsentManager />
+        </SiteChrome>
         <Analytics />
       </body>
     </html>
