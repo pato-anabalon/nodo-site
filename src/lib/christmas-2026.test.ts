@@ -20,7 +20,8 @@ describe('christmas-2026', () => {
         'old-brush',
         'liberty-security',
         'plasterpro-solution',
-        'pisnco'
+        'pisnco',
+        'heritage-plaster'
       ]);
       expect(new Set(slugs).size).toBe(slugs.length);
     });
