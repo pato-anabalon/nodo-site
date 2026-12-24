@@ -18,6 +18,7 @@ card at `/christmas/2026`. Christian, family-focused and non-commercial: no offe
 | Liberty Security    | `emails/liberty-security.html`    | https://www.nodo.co.nz/christmas/2026?client=liberty-security    |
 | PlasterPro Solution | `emails/plasterpro-solution.html` | https://www.nodo.co.nz/christmas/2026?client=plasterpro-solution |
 | PISnCO              | `emails/pisnco.html`              | https://www.nodo.co.nz/christmas/2026?client=pisnco              |
+| Heritage Plaster    | `emails/heritage-plaster.html`    | https://www.nodo.co.nz/christmas/2026?client=heritage-plaster    |
 | Everyone else       | `emails/general.html`             | https://www.nodo.co.nz/christmas/2026                            |
 
 Header GIF: https://www.nodo.co.nz/campaigns/christmas-2026/nodo-christmas-2026.gif (640 x 320, loops, about 250 KB).

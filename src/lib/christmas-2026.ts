@@ -14,7 +14,8 @@ export const christmasRecipients = [
   { slug: 'old-brush', name: 'Old Brush' },
   { slug: 'liberty-security', name: 'Liberty Security' },
   { slug: 'plasterpro-solution', name: 'PlasterPro Solution' },
-  { slug: 'pisnco', name: 'PISnCO' }
+  { slug: 'pisnco', name: 'PISnCO' },
+  { slug: 'heritage-plaster', name: 'Heritage Plaster' }
 ] as const;
 
 export type ChristmasRecipient = (typeof christmasRecipients)[number];
