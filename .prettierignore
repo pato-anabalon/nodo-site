@@ -7,3 +7,6 @@ test-results
 
 .env
 .env.*
+
+# generated campaign emails
+campaigns/*/emails
