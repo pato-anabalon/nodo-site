@@ -283,6 +283,13 @@ Recommended next actions:
    - `https://www.nodo.co.nz/services/website-design-auckland`
 6. Request indexing for the most important pages after deployment.
 
+## Seasonal Campaign Pages
+
+- `/christmas/2026` (client Christmas card, 2026-12-24) is deliberately `noindex, nofollow`, left out of
+  `indexableRoutes` and the sitemap, and not linked from the site navigation. Its personalised `?client=` links
+  only go out by email. `robots.txt` still allows it, so crawlers can read the `noindex`.
+- It loads no GTM; only the existing cookieless Vercel Analytics runs there.
+
 ## Known Pending Items
 
 - Create/complete a Google Business Profile.
