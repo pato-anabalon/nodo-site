@@ -10,7 +10,7 @@ import {
 
 describe('christmas-2026', () => {
   describe('christmasRecipients', () => {
-    it('should register the six client cards with unique slugs', () => {
+    it('should register the client cards with unique slugs', () => {
       const slugs = christmasRecipients.map((recipient) => recipient.slug);
 
       expect(slugs).toEqual([
@@ -19,7 +19,8 @@ describe('christmas-2026', () => {
         'life-painting',
         'old-brush',
         'liberty-security',
-        'plasterpro-solution'
+        'plasterpro-solution',
+        'pisnco'
       ]);
       expect(new Set(slugs).size).toBe(slugs.length);
     });
