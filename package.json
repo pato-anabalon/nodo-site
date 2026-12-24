@@ -14,6 +14,7 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "qa:visual": "node scripts/qa-visual.mjs",
+    "christmas:images": "node scripts/christmas-2026/render-images.mjs",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed"
   },
