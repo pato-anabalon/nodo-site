@@ -1,4 +1,4 @@
-import { Cormorant_Garamond } from 'next/font/google';
+import localFont from 'next/font/local';
 import { ChristmasCard } from '@/components/organisms/ChristmasCard';
 import {
   christmasGreeting,
@@ -8,12 +8,19 @@ import {
 } from '@/lib/christmas-2026';
 import { cn } from '@/lib/utils';
 
-const christmasSerif = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+// Cormorant Garamond (SIL OFL, see src/fonts/cormorant-garamond/OFL.txt), self-hosted as latin variable fonts.
+const christmasSerif = localFont({
+  src: [
+    { path: '../../fonts/cormorant-garamond/cormorant-garamond-variable.woff2', weight: '300 700', style: 'normal' },
+    {
+      path: '../../fonts/cormorant-garamond/cormorant-garamond-variable-italic.woff2',
+      weight: '300 700',
+      style: 'italic'
+    }
+  ],
   variable: '--font-christmas-serif',
-  display: 'swap'
+  display: 'swap',
+  fallback: ['Georgia', 'Times New Roman', 'serif']
 });
 
 type ChristmasCardPageProps = {
