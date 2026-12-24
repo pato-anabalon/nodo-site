@@ -14,6 +14,8 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "qa:visual": "node scripts/qa-visual.mjs",
+    "christmas:images": "node scripts/christmas-2026/render-images.mjs",
+    "christmas:emails": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/christmas-2026/generate-emails.mjs",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed"
   },

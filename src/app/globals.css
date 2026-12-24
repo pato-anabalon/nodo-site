@@ -291,6 +291,36 @@ select {
   opacity: 1;
 }
 
+.christmas-progress-fill {
+  transform: scaleX(
+    clamp(0, calc((var(--christmas-progress, 0) - var(--christmas-scene-start)) / var(--christmas-scene-length)), 1)
+  );
+}
+
+.christmas-static-star {
+  display: none;
+}
+
+/* Until the card's script takes over, keep the story hidden. If it never does, reveal the greeting. */
+.christmas-card[data-card-state='pending'] .christmas-line {
+  opacity: 0;
+}
+
+.christmas-card[data-card-state='pending'] .christmas-final {
+  opacity: 0;
+  animation: christmas-fallback-reveal 0.9s ease-out 3.2s forwards;
+}
+
+.christmas-card[data-card-state='pending'] .christmas-static-star {
+  display: block;
+}
+
+@keyframes christmas-fallback-reveal {
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

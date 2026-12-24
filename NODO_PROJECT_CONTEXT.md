@@ -83,6 +83,10 @@ The shell renders:
 5. Vercel `Analytics`
 6. GTM consent manager when `NEXT_PUBLIC_GTM_ID` is configured
 
+`PagePreloader`, `Header`, `Footer`, and the GTM consent manager are wrapped in `SiteChrome`
+(`src/components/atoms/SiteChrome.tsx`), which skips them on standalone routes (`/christmas/*`). Every other
+route renders the full shell exactly as before.
+
 Global metadata lives in `layout.tsx`. The canonical metadata base is:
 
 ```text
@@ -122,6 +126,7 @@ Implemented routes:
 - `/plans`
 - `/plans/websites`
 - `/plans/marketing-branding`
+- `/christmas/2026` (seasonal client card, `noindex`, not in the sitemap)
 - `/api/contact`
 - `/api/contact/upload`
 
@@ -137,6 +142,7 @@ src/app/contact/page.tsx
 src/app/plans/page.tsx
 src/app/plans/websites/page.tsx
 src/app/plans/marketing-branding/page.tsx
+src/app/christmas/2026/page.tsx
 src/app/api/contact/route.ts
 src/app/api/contact/upload/route.ts
 ```
@@ -879,6 +885,23 @@ Ongoing client work cards derive their test IDs from the card title:
 
 Cards that carry an `image` render as a full-width feature card; the rest fall into a two column grid. Current slugs are `pisnco`, `plasterpro-solution`, and `website-and-content-support`. `case-studies-work-card-short-form-video-pieces` was retired when that generic card was replaced by the named PlasterPro Solution client card.
 
+### Christmas Card
+
+- `christmas-card-main`
+- `christmas-card-transcript` (screen-reader copy of the whole message)
+- `christmas-card` (carries `data-card-state`, `data-card-status`, and `data-scene`)
+- `christmas-card-stage`
+- `christmas-card-canvas`
+- `christmas-card-scene-<scene-id>` (`connection`, `hope`, `faith`, `love`)
+- `christmas-card-final-scene`
+- `christmas-card-recipient`
+- `christmas-card-controls`
+- `christmas-card-play-toggle`
+- `christmas-card-progress`
+- `christmas-card-scene-label`
+- `christmas-card-replay-button`
+- `christmas-card-skip-button`
+
 ### Placeholder Pages
 
 `RoutePlaceholder` creates:
@@ -918,6 +941,25 @@ Commercial hierarchy for `/plans`:
 
 - Primary Digital Growth Partnership offers: `Flow` (most popular, NZD 299/month fixed) and `Growth` (from NZD 699/month, with optional add-ons). `Nexus` was retired on 2026-11-02.
 - `Launch` is a secondary one-off website alternative.
+
+## Christmas 2026 Campaign
+
+Seasonal client greeting, shipped on 2026-12-24. See `campaigns/christmas-2026/README.md` for the client links,
+email files, and how to regenerate them.
+
+- `/christmas/2026?client=<slug>` renders a 25-second card (Connection, Hope, Faith, Love, Celebration) with the
+  client's name in the final scene. Slugs come from the `christmasRecipients` allowlist in
+  `src/lib/christmas-2026.ts`; unknown values fall back to a generic greeting and are never rendered.
+- One GSAP master timeline drives the DOM text and a canvas sky drawn by `src/lib/christmas-sky.ts`: stars
+  connect into the Nodo isotype, which straightens into the Star of Bethlehem (the purple node becomes its
+  tail), then lights the nativity, gathers into a ring of light, and settles above the greeting.
+- Controls: Play/Pause (also the space bar), Replay, Skip to greeting, and a five-segment progress bar.
+- Reduced motion swaps travelling stars and morphs for still poses with crossfades. Without JavaScript, or if
+  the script never takes over, the final greeting is shown with a static star.
+- The card is `noindex`, excluded from the sitemap, and loads no GTM. The serif is Cormorant Garamond, loaded
+  only on this route.
+- Email assets: `public/campaigns/christmas-2026/` (header GIF and social poster), rendered by
+  `npm run christmas:images`. Emails: `npm run christmas:emails`.
 
 ## Local Development Notes
 
